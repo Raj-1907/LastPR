@@ -1,0 +1,67 @@
+3 - Implement Naive Bayes classification algorithm using any data analytics tool
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("california_housing.csv")
+
+# Convert house price into 3 categories: Low, Medium, High
+X = df.drop(columns=['MedHouseVal'])
+y = pd.qcut(df['MedHouseVal'], q=3, labels=['Low', 'Medium', 'High'])
+
+# Split into 70% train and 30% test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+
+# Train and test Naive Bayes
+model = GaussianNB()
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+
+
+
+4 - Implement  KNN (K-Nearest Neighbors)  algorithm using any data analytics tool 
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("california_housing.csv")
+
+X = df.drop(columns=['MedHouseVal'])
+y = pd.qcut(df['MedHouseVal'], q=3, labels=['Low', 'Medium', 'High'])
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+
+# Train KNN with K=5 neighbors
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+
+print("KNN Accuracy:", accuracy_score(y_test, pred))
+
+
+5 - Implement Decision Tree algorithm using any data analytics tool
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("california_housing.csv")
+
+X = df.drop(columns=['MedHouseVal'])
+y = pd.qcut(df['MedHouseVal'], q=3, labels=['Low', 'Medium', 'High'])
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+
+# Train Decision Tree
+model = DecisionTreeClassifier(max_depth=3)
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+
+print("Decision Tree Accuracy:", accuracy_score(y_test, pred))

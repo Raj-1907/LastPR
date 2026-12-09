@@ -1,0 +1,30 @@
+2 , 9
+Write a Python program to perform the following tasks:
+• Read a dataset from a CSV file.
+• Display the number of records in each dataset.
+• Display the data types of each column.
+• Handle missing values 
+
+import pandas as pd
+
+df = pd.read_csv("california_housing.csv")
+
+
+
+# 1. Total records (rows)
+print("Total Records:", len(df))
+
+# pd.set_option('display.max_rows', None)
+# pd.set_option('display.max_columns', None)
+# pd.set_option('display.width', None)
+
+# print("Total Records:", df.shape[0])
+print("Total Rows and Columns:", df.shape)
+
+# 2. Data types of each column
+print("\nData Types:\n", df.dtypes)
+
+# 3. Check and fill missing values with column mean
+print("\nMissing Values:\n", df.isnull().sum())
+df = df.fillna(df.mean())
+print("\nCleaned Successfully!")

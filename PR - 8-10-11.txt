@@ -1,0 +1,23 @@
+8-10-11 - Implement Data Visualization using Histograms, Box plots, scatter plots, etc.
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("california_housing.csv").head(200)
+
+# 1. Histogram
+plt.hist(df['MedHouseVal'])
+plt.title("Histogram - House Value")
+plt.show()
+
+# 2. Box Plot
+plt.boxplot(df['MedInc'])
+plt.title("Box Plot - Median Income")
+plt.show()
+
+# 3. Scatter Plot
+plt.scatter(df['MedInc'], df['MedHouseVal'])
+plt.title("Scatter Plot - Income vs House Value")
+plt.xlabel("Income")
+plt.ylabel("House Value")
+plt.show()

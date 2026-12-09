@@ -1,0 +1,37 @@
+6 - Implement K means clustering algorithm using any data analytics tool
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+df = pd.read_csv("california_housing.csv").head(200)
+X = df[['MedInc', 'MedHouseVal']]
+
+# Group data into 3 clusters
+kmeans = KMeans(n_clusters=3, n_init=10)
+clusters = kmeans.fit_predict(X)
+
+# Plot clusters
+plt.scatter(X['MedInc'], X['MedHouseVal'], c=clusters)
+plt.xlabel("Median Income")
+plt.ylabel("House Value")
+plt.title("K-Means Clustering")
+plt.show()
+
+7 -  Implement Hierarchical Clustering algorithm using any data analytics tool
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+# Take 25 rows so the tree branches are easy to read
+df = pd.read_csv("california_housing.csv").head(25)
+X = df[['MedInc', 'MedHouseVal']]
+
+# Create and plot dendrogram
+tree = linkage(X, method='ward')
+dendrogram(tree)
+plt.title("Hierarchical Clustering Dendrogram")
+plt.xlabel("House Index")
+plt.ylabel("Distance")
+plt.show()

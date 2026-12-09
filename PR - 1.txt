@@ -1,0 +1,24 @@
+1. Compute  summary statistics such as mean, median, mode etc for different types of data
+
+import pandas as pd
+
+# Sample dataset with Numerical and Categorical columns
+data = {
+    'Age': (25, 30, 30, 35, 28, 40, 32),
+    'Salary': (45000, 55000, 55000, 70000, 50000, 90000, 60000),
+    'Department': ('IT', 'HR', 'IT', 'Sales', 'IT', 'HR', 'IT'),
+}
+df = pd.DataFrame(data)
+
+# 1. NUMERICAL DATA (Supports all 4 statistics)
+print('=== NUMERICAL DATA ===')
+num_data = df[['Age', 'Salary']]
+
+print('Mean:\n', num_data.mean(), '\n')
+print('Median:\n', num_data.median(), '\n')
+print('Mode:\n', num_data.mode().iloc[0], '\n')
+print('Standard Deviation:\n', num_data.std(), '\n')
+
+# 2. CATEGORICAL DATA (Only Mode applies)
+print('=== CATEGORICAL DATA ===')
+print('Mode (Most Frequent):', df['Department'].mode()[0])
