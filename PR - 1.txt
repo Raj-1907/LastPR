@@ -1,3 +1,12 @@
+from sklearn.datasets import fetch_california_housing
+
+data = fetch_california_housing(as_frame=True)
+df = data.frame
+
+df.to_csv("california_housing.csv", index=False)
+print("Saved locally as california_housing.csv")
+
+
 1. Compute  summary statistics such as mean, median, mode etc for different types of data
 
 import pandas as pd
